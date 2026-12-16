@@ -120,7 +120,7 @@ public class ModItems {
                     .useCooldown(0.5F)
                     .component(DataComponents.POTION_CONTENTS,
                             PotionContents.EMPTY.withEffectAdded(new MobEffectInstance(MobEffects.BLINDNESS, 220)))
-                    .dispensed(DispenseBehaviorIds.DEFAULT_PROJECTILE));
+                    .dispensed(DispenseBehaviorIds.THROWN_POTION));
     public static final Holder.Reference<Item> ORANGE_SHROOMBOMB = ModRegistry.REGISTRIES.registerItem(
             "orange_shroombomb",
             LingeringPotionItem::new,
@@ -128,7 +128,7 @@ public class ModItems {
                     .useCooldown(0.5F)
                     .component(DataComponents.POTION_CONTENTS,
                             PotionContents.EMPTY.withEffectAdded(new MobEffectInstance(MobEffects.POISON, 220)))
-                    .dispensed(DispenseBehaviorIds.DEFAULT_PROJECTILE));
+                    .dispensed(DispenseBehaviorIds.THROWN_POTION));
     public static final Holder.Reference<Item> PURPLE_SHROOMBOMB = ModRegistry.REGISTRIES.registerItem(
             "purple_shroombomb",
             LingeringPotionItem::new,
@@ -136,7 +136,7 @@ public class ModItems {
                     .useCooldown(0.5F)
                     .component(DataComponents.POTION_CONTENTS,
                             PotionContents.EMPTY.withEffectAdded(new MobEffectInstance(MobEffects.NAUSEA, 140)))
-                    .dispensed(DispenseBehaviorIds.DEFAULT_PROJECTILE));
+                    .dispensed(DispenseBehaviorIds.THROWN_POTION));
 
     public static void bootstrap() {
         // NO-OP

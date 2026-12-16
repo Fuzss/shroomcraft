@@ -2,8 +2,8 @@ package fuzs.shroomcraft.common.data.loot;
 
 import com.google.common.collect.ImmutableMap;
 import fuzs.puzzleslib.common.api.data.v3.loot.AbstractBlockLootSubProvider;
-import fuzs.puzzleslib.common.api.init.v3.family.BlockSetFamily;
-import fuzs.puzzleslib.common.api.init.v3.family.BlockSetVariant;
+import fuzs.puzzleslib.common.api.init.v4.family.BlockSetFamily;
+import fuzs.puzzleslib.common.api.init.v4.family.BlockSetVariant;
 import fuzs.shroomcraft.common.init.ModBlockFamilies;
 import fuzs.shroomcraft.common.init.ModBlocks;
 import net.minecraft.data.loot.BlockLootSubProvider;

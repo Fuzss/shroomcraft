@@ -2,6 +2,7 @@ package fuzs.shroomcraft.common.world.entity.animal.chicken;
 
 import fuzs.puzzleslib.common.api.util.v1.EntityHelper;
 import fuzs.shroomcraft.common.Shroomcraft;
+import fuzs.shroomcraft.common.init.CluckshroomVariants;
 import fuzs.shroomcraft.common.init.ModDataComponentTypes;
 import fuzs.shroomcraft.common.init.ModEntityDataSerializers;
 import fuzs.shroomcraft.common.init.ModTags;
@@ -16,6 +17,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BiomeTags;
@@ -37,7 +39,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.storage.ValueInput;
@@ -47,8 +49,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.UUID;
 
 public class Cluckshroom extends Chicken implements Shearable {
-    private static final EntityDataAccessor<Holder<MobVariant>> DATA_VARIANT_ID = SynchedEntityData.defineId(
-            Cluckshroom.class,
+    private static final EntityDataAccessor<Holder<MobVariant>> DATA_VARIANT_ID = SynchedEntityData.defineId(Cluckshroom.class,
             ModEntityDataSerializers.CLUCKSHROOM_VARIANT.value());
 
     @Nullable
@@ -73,8 +74,7 @@ public class Cluckshroom extends Chicken implements Shearable {
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
-        Registry<MobVariant> registry = this.registryAccess()
-                .lookupOrThrow(fuzs.shroomcraft.common.init.CluckshroomVariants.REGISTRY_KEY);
+        Registry<MobVariant> registry = this.registryAccess().lookupOrThrow(CluckshroomVariants.REGISTRY_KEY);
         builder.define(DATA_VARIANT_ID, registry.getAny().orElseThrow());
     }
 
@@ -117,7 +117,7 @@ public class Cluckshroom extends Chicken implements Shearable {
         } else {
             Holder<Biome> biome = level.getBiome(this.blockPosition());
             variant = MobVariantUtil.getSpawnVariant(this.registryAccess()
-                    .lookupOrThrow(fuzs.shroomcraft.common.init.CluckshroomVariants.REGISTRY_KEY), biome, getFallbackTag(biome), level.getRandom());
+                    .lookupOrThrow(CluckshroomVariants.REGISTRY_KEY), biome, getFallbackTag(biome), level.getRandom());
             spawnGroupData = new MobVariantUtil.VariantGroupData(variant);
         }
 
@@ -134,12 +134,10 @@ public class Cluckshroom extends Chicken implements Shearable {
     public void thunderHit(ServerLevel serverLevel, LightningBolt lightningBolt) {
         UUID uuid = lightningBolt.getUUID();
         if (!uuid.equals(this.lastLightningBoltUUID)) {
-            Registry<MobVariant> registry = this.registryAccess()
-                    .lookupOrThrow(fuzs.shroomcraft.common.init.CluckshroomVariants.REGISTRY_KEY);
+            Registry<MobVariant> registry = this.registryAccess().lookupOrThrow(CluckshroomVariants.REGISTRY_KEY);
             Holder<MobVariant> currentVariant = this.getBlockVariant();
             TagKey<MobVariant> groupTag = currentVariant.is(ModTags.CluckshroomVariants.NETHER_SPAWNS) ?
-                    ModTags.CluckshroomVariants.NETHER_SPAWNS :
-                    ModTags.CluckshroomVariants.DEFAULT_SPAWNS;
+                    ModTags.CluckshroomVariants.NETHER_SPAWNS : ModTags.CluckshroomVariants.DEFAULT_SPAWNS;
             this.setBlockVariant(MobVariantUtil.getNextVariant(registry, currentVariant, groupTag));
             this.lastLightningBoltUUID = uuid;
             this.playSound(SoundEvents.MOOSHROOM_CONVERT, 2.0F, 1.0F);
@@ -191,15 +189,15 @@ public class Cluckshroom extends Chicken implements Shearable {
     protected void addAdditionalSaveData(ValueOutput valueOutput) {
         super.addAdditionalSaveData(valueOutput);
         valueOutput.store(Shroomcraft.id("variant").toString(),
-                MobVariant.codec(fuzs.shroomcraft.common.init.CluckshroomVariants.REGISTRY_KEY),
+                MobVariant.codec(CluckshroomVariants.REGISTRY_KEY),
                 this.getBlockVariant());
     }
 
     @Override
     protected void readAdditionalSaveData(ValueInput valueInput) {
         super.readAdditionalSaveData(valueInput);
-        valueInput.read(Shroomcraft.id("variant").toString(),
-                MobVariant.codec(fuzs.shroomcraft.common.init.CluckshroomVariants.REGISTRY_KEY)).ifPresent(this::setBlockVariant);
+        valueInput.read(Shroomcraft.id("variant").toString(), MobVariant.codec(CluckshroomVariants.REGISTRY_KEY))
+                .ifPresent(this::setBlockVariant);
     }
 
     @Nullable
@@ -214,8 +212,7 @@ public class Cluckshroom extends Chicken implements Shearable {
 
     @Override
     protected void applyImplicitComponents(DataComponentGetter dataComponentGetter) {
-        this.applyImplicitComponentIfPresent(dataComponentGetter,
-                ModDataComponentTypes.CLUCKSHROOM_VARIANT.value());
+        this.applyImplicitComponentIfPresent(dataComponentGetter, ModDataComponentTypes.CLUCKSHROOM_VARIANT.value());
         super.applyImplicitComponents(dataComponentGetter);
     }
 
@@ -256,14 +253,16 @@ public class Cluckshroom extends Chicken implements Shearable {
                     BlockState blockState = ((Cluckshroom) this.mob).getBlockVariant().value().blockState();
                     if (serverLevel.getBlockState(blockPos).isAir() && blockState.canSurvive(serverLevel, blockPos)) {
                         serverLevel.setBlockAndUpdate(blockPos, blockState);
-                        SoundType soundType = blockState.getSoundType();
+                        BlockSoundSet soundSet = blockState.getSounds(serverLevel);
                         // copied from placing block item
-                        serverLevel.playSound(null,
-                                blockPos,
-                                soundType.getPlaceSound(),
-                                SoundSource.BLOCKS,
-                                (soundType.getVolume() + 1.0F) / 2.0F,
-                                soundType.getPitch() * 0.8F);
+                        soundSet.placeSound().ifPresent((Holder<SoundEvent> sound) -> {
+                            serverLevel.playSound(null,
+                                    blockPos,
+                                    sound.value(),
+                                    SoundSource.BLOCKS,
+                                    (soundSet.volume() + 1.0F) / 2.0F,
+                                    soundSet.pitch() * 0.8F);
+                        });
                         serverLevel.gameEvent(GameEvent.BLOCK_PLACE,
                                 blockPos,
                                 GameEvent.Context.of(this.mob, blockState));

@@ -2,10 +2,7 @@ package fuzs.shroomcraft.common.world.entity.animal.cow;
 
 import com.mojang.datafixers.util.Either;
 import fuzs.shroomcraft.common.Shroomcraft;
-import fuzs.shroomcraft.common.init.ModDataComponentTypes;
-import fuzs.shroomcraft.common.init.ModEntityDataSerializers;
-import fuzs.shroomcraft.common.init.ModEntityTypes;
-import fuzs.shroomcraft.common.init.ModTags;
+import fuzs.shroomcraft.common.init.*;
 import fuzs.shroomcraft.common.world.entity.animal.MobVariant;
 import fuzs.shroomcraft.common.world.entity.animal.MobVariantUtil;
 import net.minecraft.core.BlockPos;
@@ -47,8 +44,7 @@ import java.util.UUID;
 import java.util.function.BiConsumer;
 
 public class Mooshroom extends MushroomCow {
-    private static final EntityDataAccessor<Holder<MobVariant>> DATA_VARIANT_ID = SynchedEntityData.defineId(
-            Mooshroom.class,
+    private static final EntityDataAccessor<Holder<MobVariant>> DATA_VARIANT_ID = SynchedEntityData.defineId(Mooshroom.class,
             ModEntityDataSerializers.MOOSHROOM_VARIANT.value());
     private static final Set<EntitySpawnReason> VALID_SPAWN_REASONS = Set.of(EntitySpawnReason.SPAWNER,
             EntitySpawnReason.TRIAL_SPAWNER,
@@ -85,9 +81,7 @@ public class Mooshroom extends MushroomCow {
         if (serverLevel.getBiome(blockPos).is(BiomeTags.IS_NETHER)) {
             return true;
         } else {
-            int mooshroomVariants = serverLevel.registryAccess()
-                    .lookupOrThrow(fuzs.shroomcraft.common.init.MooshroomVariants.REGISTRY_KEY)
-                    .size();
+            int mooshroomVariants = serverLevel.registryAccess().lookupOrThrow(MooshroomVariants.REGISTRY_KEY).size();
             int vanillaVariants = MushroomCow.Variant.values().length;
             return randomSource.nextFloat() < mooshroomVariants / (float) (mooshroomVariants + vanillaVariants);
         }
@@ -105,8 +99,7 @@ public class Mooshroom extends MushroomCow {
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
-        Registry<MobVariant> registry = this.registryAccess()
-                .lookupOrThrow(fuzs.shroomcraft.common.init.MooshroomVariants.REGISTRY_KEY);
+        Registry<MobVariant> registry = this.registryAccess().lookupOrThrow(MooshroomVariants.REGISTRY_KEY);
         builder.define(DATA_VARIANT_ID, registry.getAny().orElseThrow());
     }
 
@@ -114,12 +107,10 @@ public class Mooshroom extends MushroomCow {
     public void thunderHit(ServerLevel serverLevel, LightningBolt lightningBolt) {
         UUID uuid = lightningBolt.getUUID();
         if (!uuid.equals(this.lastLightningBoltUUID)) {
-            Registry<MobVariant> registry = this.registryAccess()
-                    .lookupOrThrow(fuzs.shroomcraft.common.init.MooshroomVariants.REGISTRY_KEY);
+            Registry<MobVariant> registry = this.registryAccess().lookupOrThrow(MooshroomVariants.REGISTRY_KEY);
             Holder<MobVariant> currentVariant = this.getBlockVariant();
             TagKey<MobVariant> groupTag = currentVariant.is(ModTags.MooshroomVariants.NETHER_SPAWNS) ?
-                    ModTags.MooshroomVariants.NETHER_SPAWNS :
-                    ModTags.MooshroomVariants.DEFAULT_SPAWNS;
+                    ModTags.MooshroomVariants.NETHER_SPAWNS : ModTags.MooshroomVariants.DEFAULT_SPAWNS;
             this.setBlockVariant(MobVariantUtil.getNextVariant(registry, currentVariant, groupTag));
             this.lastLightningBoltUUID = uuid;
             this.playSound(SoundEvents.MOOSHROOM_CONVERT, 2.0F, 1.0F);
@@ -134,7 +125,7 @@ public class Mooshroom extends MushroomCow {
         } else {
             Holder<Biome> biome = level.getBiome(this.blockPosition());
             variant = MobVariantUtil.getSpawnVariant(this.registryAccess()
-                    .lookupOrThrow(fuzs.shroomcraft.common.init.MooshroomVariants.REGISTRY_KEY), biome, getFallbackTag(biome), level.getRandom());
+                    .lookupOrThrow(MooshroomVariants.REGISTRY_KEY), biome, getFallbackTag(biome), level.getRandom());
             spawnGroupData = new MobVariantUtil.VariantGroupData(variant);
         }
 
@@ -160,15 +151,15 @@ public class Mooshroom extends MushroomCow {
         super.addAdditionalSaveData(valueOutput);
         valueOutput.discard("Type");
         valueOutput.store(Shroomcraft.id("variant").toString(),
-                MobVariant.codec(fuzs.shroomcraft.common.init.MooshroomVariants.REGISTRY_KEY),
+                MobVariant.codec(MooshroomVariants.REGISTRY_KEY),
                 this.getBlockVariant());
     }
 
     @Override
     protected void readAdditionalSaveData(ValueInput valueInput) {
         super.readAdditionalSaveData(valueInput);
-        valueInput.read(Shroomcraft.id("variant").toString(),
-                MobVariant.codec(fuzs.shroomcraft.common.init.MooshroomVariants.REGISTRY_KEY)).ifPresent(this::setBlockVariant);
+        valueInput.read(Shroomcraft.id("variant").toString(), MobVariant.codec(MooshroomVariants.REGISTRY_KEY))
+                .ifPresent(this::setBlockVariant);
     }
 
     @Override
@@ -198,8 +189,7 @@ public class Mooshroom extends MushroomCow {
 
     @Override
     protected void applyImplicitComponents(DataComponentGetter dataComponentGetter) {
-        this.applyImplicitComponentIfPresent(dataComponentGetter,
-                ModDataComponentTypes.MOOSHROOM_VARIANT.value());
+        this.applyImplicitComponentIfPresent(dataComponentGetter, ModDataComponentTypes.MOOSHROOM_VARIANT.value());
         super.applyImplicitComponents(dataComponentGetter);
     }
 

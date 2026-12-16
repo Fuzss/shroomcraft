@@ -1,7 +1,7 @@
 package fuzs.shroomcraft.common.data.recipes;
 
 import fuzs.puzzleslib.common.api.data.v3.recipes.AbstractRecipeProvider;
-import fuzs.puzzleslib.common.api.init.v3.family.BlockSetFamily;
+import fuzs.puzzleslib.common.api.init.v4.family.BlockSetFamily;
 import fuzs.shroomcraft.common.init.ModBlockFamilies;
 import fuzs.shroomcraft.common.init.ModItems;
 import fuzs.shroomcraft.common.init.ModTags;
@@ -57,7 +57,7 @@ public class ModRecipeProvider extends AbstractRecipeProvider {
 
     @Override
     public final void generateFor(BlockSetFamily blockSetFamily) {
-        this.generateFor(blockSetFamily, createVariantWoodProviders(blockSetFamily), Collections.emptyMap());
+        this.generateFor(blockSetFamily, createVariantWoodProviders(blockSetFamily), Collections.emptyMap(), Collections.emptyMap());
     }
 
     public final void shroombomb(ItemLike result, ItemLike ingredient) {

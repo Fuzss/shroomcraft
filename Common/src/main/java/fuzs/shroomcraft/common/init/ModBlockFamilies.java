@@ -1,13 +1,14 @@
 package fuzs.shroomcraft.common.init;
 
-import fuzs.puzzleslib.common.api.init.v3.family.BlockSetFamily;
-import fuzs.puzzleslib.common.api.init.v3.family.BlockSetVariant;
-import fuzs.puzzleslib.common.api.init.v3.registry.RegistryManager;
+import fuzs.puzzleslib.common.api.init.v4.family.BlockSetFamily;
+import fuzs.puzzleslib.common.api.init.v4.family.BlockSetVariant;
+import fuzs.puzzleslib.common.api.init.v4.registrar.RegistryManager;
 import net.minecraft.core.Holder;
 import net.minecraft.data.BlockFamily;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.properties.BlockSetType;
 
 import java.util.stream.Stream;
 
@@ -53,7 +54,7 @@ public class ModBlockFamilies {
      * @see BlockSetFamily#wooden(RegistryManager, Holder.Reference, String)
      */
     private static BlockSetFamily.Writable wooden(RegistryManager registries, Holder.Reference<Block> baseBlock, String baseName) {
-        return BlockSetFamily.base(registries, baseBlock, baseName)
+        return BlockSetFamily.base(registries, baseBlock, baseName, BlockSetType.DEFAULT_WOOD)
                 .configureBlockFamily((BlockFamily.Builder blockFamily) -> {
                     blockFamily.recipeGroupPrefix("wooden").recipeUnlockedBy("has_planks");
                 })

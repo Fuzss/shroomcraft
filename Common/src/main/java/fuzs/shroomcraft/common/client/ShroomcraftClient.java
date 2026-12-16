@@ -1,9 +1,9 @@
 package fuzs.shroomcraft.common.client;
 
 import fuzs.puzzleslib.common.api.client.core.v1.ClientModConstructor;
-import fuzs.puzzleslib.common.api.client.core.v1.context.EntityRenderersContext;
+import fuzs.puzzleslib.common.api.client.core.v1.context.BuiltInClientContentContext;
 import fuzs.puzzleslib.common.api.client.core.v1.context.LayerDefinitionsContext;
-import fuzs.puzzleslib.common.api.client.init.v1.family.ClientBlockSetFamily;
+import fuzs.puzzleslib.common.api.client.init.v2.family.ClientBlockSetFamily;
 import fuzs.shroomcraft.common.client.model.animal.fish.ShroomfinModel;
 import fuzs.shroomcraft.common.client.model.geom.ModModelLayers;
 import fuzs.shroomcraft.common.client.renderer.entity.CluckshroomRenderer;
@@ -20,7 +20,7 @@ import net.minecraft.client.model.object.boat.BoatModel;
 public class ShroomcraftClient implements ClientModConstructor {
 
     @Override
-    public void onRegisterEntityRenderers(EntityRenderersContext context) {
+    public void onRegisterBuiltInClientContent(BuiltInClientContentContext context) {
         ClientBlockSetFamily.registerFor(ModBlockFamilies.SHROOMWOOD,
                 context,
                 ModModelLayers.SHROOMWOOD_BOAT,
@@ -37,9 +37,9 @@ public class ShroomcraftClient implements ClientModConstructor {
                 context,
                 ModModelLayers.PURPLE_SHROOMWOOD_BOAT,
                 ModModelLayers.PURPLE_SHROOMWOOD_CHEST_BOAT);
-        context.registerEntityRenderer(ModEntityTypes.MOOSHROOM.value(), MooshroomRenderer::new);
-        context.registerEntityRenderer(ModEntityTypes.SHROOMFIN.value(), ShroomfinRenderer::new);
-        context.registerEntityRenderer(ModEntityTypes.CLUCKSHROOM.value(), CluckshroomRenderer::new);
+        context.registerEntityRenderer(ModEntityTypes.MOOSHROOM, MooshroomRenderer::new);
+        context.registerEntityRenderer(ModEntityTypes.SHROOMFIN, ShroomfinRenderer::new);
+        context.registerEntityRenderer(ModEntityTypes.CLUCKSHROOM, CluckshroomRenderer::new);
     }
 
     @Override

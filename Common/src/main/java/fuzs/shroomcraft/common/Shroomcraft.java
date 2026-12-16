@@ -5,19 +5,16 @@ import fuzs.puzzleslib.common.api.core.v1.context.*;
 import fuzs.puzzleslib.common.api.event.v1.AddBlockEntityTypeBlocksCallback;
 import fuzs.puzzleslib.common.api.event.v1.entity.ServerEntityEvents;
 import fuzs.puzzleslib.common.api.event.v1.server.LootTableLoadCallback;
-import fuzs.puzzleslib.common.api.init.v3.family.BlockSetFamily;
-import fuzs.puzzleslib.common.api.init.v3.family.BlockSetVariant;
+import fuzs.puzzleslib.common.api.init.v4.family.BlockSetFamily;
+import fuzs.puzzleslib.common.api.init.v4.family.BlockSetVariant;
 import fuzs.shroomcraft.common.handler.BiomeModificationsHandler;
 import fuzs.shroomcraft.common.init.*;
 import fuzs.shroomcraft.common.world.entity.animal.MobVariant;
 import fuzs.shroomcraft.common.world.entity.animal.chicken.Cluckshroom;
 import fuzs.shroomcraft.common.world.entity.animal.cow.Mooshroom;
 import net.minecraft.advancements.predicates.LocationPredicate;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderSet;
-import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.SpawnPlacementTypes;
@@ -25,14 +22,9 @@ import net.minecraft.world.entity.animal.chicken.Chicken;
 import net.minecraft.world.entity.animal.cow.Cow;
 import net.minecraft.world.entity.animal.fish.AbstractFish;
 import net.minecraft.world.entity.animal.fish.WaterAnimal;
-import net.minecraft.world.item.DispensibleContainerItem;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
@@ -89,31 +81,6 @@ public class Shroomcraft implements ModConstructor {
                 });
             }
         });
-    }
-
-    @Override
-    public void onCommonSetup() {
-        ModBlockFamilies.getAllBlockSetFamilies().forEach((BlockSetFamily blockSetFamily) -> {
-            blockSetFamily.register();
-            blockSetFamily.registerFor(BlockSetFamily.VARIANT_DISPENSE_BEHAVIOR);
-        });
-        DispenserBlock.registerBehavior(ModItems.SHROOMFIN_BUCKET.value(), new DefaultDispenseItemBehavior() {
-            @Override
-            public ItemStack execute(BlockSource blockSource, ItemStack item) {
-                DispensibleContainerItem dispensibleContainerItem = (DispensibleContainerItem) item.getItem();
-                BlockPos blockPos = blockSource.pos().relative(blockSource.state().getValue(DispenserBlock.FACING));
-                Level level = blockSource.level();
-                if (dispensibleContainerItem.emptyContents(null, level, blockPos, null)) {
-                    dispensibleContainerItem.checkExtraContent(null, level, item, blockPos);
-                    return this.consumeWithRemainder(blockSource, item, new ItemStack(Items.BUCKET));
-                } else {
-                    return super.execute(blockSource, item);
-                }
-            }
-        });
-        DispenserBlock.registerProjectileBehavior(ModItems.BLUE_SHROOMBOMB.value());
-        DispenserBlock.registerProjectileBehavior(ModItems.ORANGE_SHROOMBOMB.value());
-        DispenserBlock.registerProjectileBehavior(ModItems.PURPLE_SHROOMBOMB.value());
     }
 
     @Override

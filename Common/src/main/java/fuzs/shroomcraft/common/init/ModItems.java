@@ -2,6 +2,7 @@ package fuzs.shroomcraft.common.init;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -107,7 +108,8 @@ public class ModItems {
                     Fluids.WATER,
                     SoundEvents.BUCKET_EMPTY_FISH,
                     properties),
-            () -> new Item.Properties().stacksTo(1).component(DataComponents.BUCKET_ENTITY_DATA, CustomData.EMPTY));
+            () -> new Item.Properties().stacksTo(1).component(DataComponents.BUCKET_ENTITY_DATA, CustomData.EMPTY)
+                    .dispensed(DispenseBehaviorIds.FILLED_BUCKET));
     public static final Holder.Reference<Item> SHROOMFIN_SPAWN_EGG = ModRegistry.REGISTRIES.registerSpawnEggItem(
             ModEntityTypes.SHROOMFIN);
     public static final Holder.Reference<Item> CLUCKSHROOM_SPAWN_EGG = ModRegistry.REGISTRIES.registerSpawnEggItem(
@@ -117,21 +119,24 @@ public class ModItems {
             () -> new Item.Properties().stacksTo(16)
                     .useCooldown(0.5F)
                     .component(DataComponents.POTION_CONTENTS,
-                            PotionContents.EMPTY.withEffectAdded(new MobEffectInstance(MobEffects.BLINDNESS, 220))));
+                            PotionContents.EMPTY.withEffectAdded(new MobEffectInstance(MobEffects.BLINDNESS, 220)))
+                    .dispensed(DispenseBehaviorIds.DEFAULT_PROJECTILE));
     public static final Holder.Reference<Item> ORANGE_SHROOMBOMB = ModRegistry.REGISTRIES.registerItem(
             "orange_shroombomb",
             LingeringPotionItem::new,
             () -> new Item.Properties().stacksTo(16)
                     .useCooldown(0.5F)
                     .component(DataComponents.POTION_CONTENTS,
-                            PotionContents.EMPTY.withEffectAdded(new MobEffectInstance(MobEffects.POISON, 220))));
+                            PotionContents.EMPTY.withEffectAdded(new MobEffectInstance(MobEffects.POISON, 220)))
+                    .dispensed(DispenseBehaviorIds.DEFAULT_PROJECTILE));
     public static final Holder.Reference<Item> PURPLE_SHROOMBOMB = ModRegistry.REGISTRIES.registerItem(
             "purple_shroombomb",
             LingeringPotionItem::new,
             () -> new Item.Properties().stacksTo(16)
                     .useCooldown(0.5F)
                     .component(DataComponents.POTION_CONTENTS,
-                            PotionContents.EMPTY.withEffectAdded(new MobEffectInstance(MobEffects.NAUSEA, 140))));
+                            PotionContents.EMPTY.withEffectAdded(new MobEffectInstance(MobEffects.NAUSEA, 140)))
+                    .dispensed(DispenseBehaviorIds.DEFAULT_PROJECTILE));
 
     public static void bootstrap() {
         // NO-OP

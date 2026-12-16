@@ -7,6 +7,7 @@ import fuzs.shroomcraft.common.init.ModEntityTypes;
 import fuzs.shroomcraft.common.init.ModPlacedFeatures;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.placement.VegetationPlacements;
 import net.minecraft.world.level.biome.Biome;
@@ -22,24 +23,24 @@ public final class BiomeModificationsHandler {
 
     public static void onRegisterBiomeTransformations(BiomeTransformationsContext context) {
         context.registerBiomeTransformation(BiomeLoadingPhase.ADD,
-                (HolderGetter.Provider lookupProvider, Holder<Biome> biome) -> {
+                (RegistryAccess lookupProvider, Holder<Biome> biome) -> {
                     return biome.is(Biomes.CRIMSON_FOREST);
                 },
-                (HolderGetter.Provider lookupProvider, Holder<Biome> biome, BiomeTransformer.Context transformation) -> {
+                (RegistryAccess lookupProvider, Holder<Biome> biome, BiomeTransformer.Context transformation) -> {
                     transformation.mobSpawns().addSpawn(ModEntityTypes.MOOSHROOM.value(), 8, 4, 8);
                 });
         context.registerBiomeTransformation(BiomeLoadingPhase.ADD,
-                (HolderGetter.Provider lookupProvider, Holder<Biome> biome) -> {
+                (RegistryAccess lookupProvider, Holder<Biome> biome) -> {
                     return biome.is(Biomes.WARPED_FOREST);
                 },
-                (HolderGetter.Provider lookupProvider, Holder<Biome> biome, BiomeTransformer.Context transformation) -> {
+                (RegistryAccess lookupProvider, Holder<Biome> biome, BiomeTransformer.Context transformation) -> {
                     transformation.mobSpawns().addSpawn(ModEntityTypes.MOOSHROOM.value(), 8, 4, 8);
                 });
         context.registerBiomeTransformation(BiomeLoadingPhase.MODIFY,
-                (HolderGetter.Provider lookupProvider, Holder<Biome> biome) -> {
+                (RegistryAccess lookupProvider, Holder<Biome> biome) -> {
                     return biome.is(Biomes.MUSHROOM_FIELDS);
                 },
-                (HolderGetter.Provider lookupProvider, Holder<Biome> biome, BiomeTransformer.Context transformation) -> {
+                (RegistryAccess lookupProvider, Holder<Biome> biome, BiomeTransformer.Context transformation) -> {
                     HolderGetter<PlacedFeature> placedFeatureLookup = lookupProvider.lookupOrThrow(Registries.PLACED_FEATURE);
                     transformation.generation()
                             .removeFeature(GenerationStep.Decoration.VEGETAL_DECORATION,
@@ -49,10 +50,10 @@ public final class BiomeModificationsHandler {
                                     placedFeatureLookup.getOrThrow(ModPlacedFeatures.MUSHROOM_ISLAND_VEGETATION));
                 });
         context.registerBiomeTransformation(BiomeLoadingPhase.ADD,
-                (HolderGetter.Provider lookupProvider, Holder<Biome> biome) -> {
+                (RegistryAccess lookupProvider, Holder<Biome> biome) -> {
                     return biome.is(Biomes.MUSHROOM_FIELDS);
                 },
-                (HolderGetter.Provider lookupProvider, Holder<Biome> biome, BiomeTransformer.Context transformation) -> {
+                (RegistryAccess lookupProvider, Holder<Biome> biome, BiomeTransformer.Context transformation) -> {
                     HolderGetter<PlacedFeature> placedFeatureLookup = lookupProvider.lookupOrThrow(Registries.PLACED_FEATURE);
                     transformation.mobSpawns().addSpawn(ModEntityTypes.MOOSHROOM.value(), 8, 4, 8);
                     transformation.mobSpawns().addSpawn(ModEntityTypes.SHROOMFIN.value(), 5, 1, 5);

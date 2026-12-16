@@ -2,10 +2,9 @@ package fuzs.shroomcraft.common.data.client;
 
 import com.google.common.collect.ImmutableMap;
 import fuzs.puzzleslib.common.api.client.data.v3.language.AbstractLanguageProvider;
-import fuzs.puzzleslib.common.api.client.data.v3.language.TranslationBuilder;
 import fuzs.puzzleslib.common.api.data.v3.core.DataProviderContext;
-import fuzs.puzzleslib.common.api.init.v3.family.BlockSetFamily;
-import fuzs.puzzleslib.common.api.init.v3.family.BlockSetVariant;
+import fuzs.puzzleslib.common.api.init.v4.family.BlockSetFamily;
+import fuzs.puzzleslib.common.api.init.v4.family.BlockSetVariant;
 import fuzs.shroomcraft.common.Shroomcraft;
 import fuzs.shroomcraft.common.init.*;
 
@@ -32,10 +31,10 @@ public class ModLanguageProvider extends AbstractLanguageProvider {
         this.add(ModBlocks.BLUE_SHROOMWOOD_PLANKS.value(), "Blue Shroomwood Planks");
         this.add(ModBlocks.ORANGE_SHROOMWOOD_PLANKS.value(), "Orange Shroomwood Planks");
         this.add(ModBlocks.PURPLE_SHROOMWOOD_PLANKS.value(), "Purple Shroomwood Planks");
-        this.generateFor(this, ModBlockFamilies.SHROOMWOOD, "Shroomwood");
-        this.generateFor(this, ModBlockFamilies.BLUE_SHROOMWOOD, "Blue Shroomwood");
-        this.generateFor(this, ModBlockFamilies.ORANGE_SHROOMWOOD, "Orange Shroomwood");
-        this.generateFor(this, ModBlockFamilies.PURPLE_SHROOMWOOD, "Purple Shroomwood");
+        this.generateFor(ModBlockFamilies.SHROOMWOOD, "Shroomwood");
+        this.generateFor(ModBlockFamilies.BLUE_SHROOMWOOD, "Blue Shroomwood");
+        this.generateFor(ModBlockFamilies.ORANGE_SHROOMWOOD, "Orange Shroomwood");
+        this.generateFor(ModBlockFamilies.PURPLE_SHROOMWOOD, "Purple Shroomwood");
         this.add(ModBlocks.BLUE_MUSHROOM.value(), "Blue Mushroom");
         this.add(ModBlocks.ORANGE_MUSHROOM.value(), "Orange Mushroom");
         this.add(ModBlocks.PURPLE_MUSHROOM.value(), "Purple Mushroom");
@@ -81,9 +80,9 @@ public class ModLanguageProvider extends AbstractLanguageProvider {
     }
 
     @Override
-    public void generateFor(TranslationBuilder translationBuilder, BlockSetFamily blockSetFamily, String baseName) {
-        this.generateFor(translationBuilder::add, blockSetFamily.getBlockVariants(), VARIANT_BLOCK_NAMES, baseName);
-        this.generateFor(translationBuilder::add, blockSetFamily.getItemVariants(), VARIANT_ITEM_NAMES, baseName);
-        this.generateFor(translationBuilder::add, blockSetFamily.getEntityVariants(), VARIANT_ENTITY_NAMES, baseName);
+    public void generateFor(BlockSetFamily blockSetFamily, String baseName) {
+        this.generateFor(this::add, blockSetFamily.getGeneratedBlockVariants(), VARIANT_BLOCK_NAMES, baseName);
+        this.generateFor(this::add, blockSetFamily.getGeneratedItemVariants(), VARIANT_ITEM_NAMES, baseName);
+        this.generateFor(this::add, blockSetFamily.getGeneratedEntityVariants(), VARIANT_ENTITY_NAMES, baseName);
     }
 }

@@ -1,6 +1,6 @@
 package fuzs.shroomcraft.common.init;
 
-import fuzs.puzzleslib.common.api.init.v3.registry.RegistryManager;
+import fuzs.puzzleslib.common.api.init.v4.registrar.RegistryManager;
 import fuzs.shroomcraft.common.Shroomcraft;
 import net.minecraft.core.Holder;
 import net.minecraft.world.item.CreativeModeTab;

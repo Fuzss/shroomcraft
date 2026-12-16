@@ -1,0 +1,132 @@
+{
+  "values": {
+    "shroomcraft:blue_shroomwood_fence": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "shroomcraft:blue_shroomwood_fence_gate": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "shroomcraft:blue_shroomwood_planks": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "shroomcraft:blue_shroomwood_shelf": {
+      "burn_odds": 20,
+      "ignite_odds": 30
+    },
+    "shroomcraft:blue_shroomwood_slab": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "shroomcraft:blue_shroomwood_stairs": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "shroomcraft:orange_shroomwood_fence": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "shroomcraft:orange_shroomwood_fence_gate": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "shroomcraft:orange_shroomwood_planks": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "shroomcraft:orange_shroomwood_shelf": {
+      "burn_odds": 20,
+      "ignite_odds": 30
+    },
+    "shroomcraft:orange_shroomwood_slab": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "shroomcraft:orange_shroomwood_stairs": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "shroomcraft:purple_shroomwood_fence": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "shroomcraft:purple_shroomwood_fence_gate": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "shroomcraft:purple_shroomwood_planks": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "shroomcraft:purple_shroomwood_shelf": {
+      "burn_odds": 20,
+      "ignite_odds": 30
+    },
+    "shroomcraft:purple_shroomwood_slab": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "shroomcraft:purple_shroomwood_stairs": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "shroomcraft:shroomwood_fence": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "shroomcraft:shroomwood_fence_gate": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "shroomcraft:shroomwood_planks": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "shroomcraft:shroomwood_shelf": {
+      "burn_odds": 20,
+      "ignite_odds": 30
+    },
+    "shroomcraft:shroomwood_slab": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "shroomcraft:shroomwood_stairs": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "shroomcraft:stripped_blue_mushroom_hyphae": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "shroomcraft:stripped_blue_mushroom_stem": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "shroomcraft:stripped_mushroom_hyphae": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "shroomcraft:stripped_mushroom_stem": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "shroomcraft:stripped_orange_mushroom_hyphae": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "shroomcraft:stripped_orange_mushroom_stem": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "shroomcraft:stripped_purple_mushroom_hyphae": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "shroomcraft:stripped_purple_mushroom_stem": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    }
+  }
+}

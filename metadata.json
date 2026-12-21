@@ -1,10 +1,10 @@
 {
-    "minecraft": "26.4",
+    "minecraft": "26.4.1",
     "mod": {
         "id": "shroomcraft",
         "group": "fuzs.shroomcraft",
         "name": "Shroomcraft",
-        "version": "26.4.1",
+        "version": "26.4.2",
         "authors": [
             "Dayiel",
             "Fuzs"
